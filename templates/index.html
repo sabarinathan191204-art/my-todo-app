@@ -1,30 +1,229 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student To-Do List</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Task Manager</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #312e81;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    color: #6366f1;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.task-box {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #0000000d;
+}
+
+.task-box h2 {
+    margin-bottom: 20px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+input[type="text"]:focus {
+    border-color: #6366f1;
+}
+
+button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+}
+
+.task-name {
+    overflow-wrap: anywhere;
+}
+
+.delete {
+    color: #ef4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.delete:hover {
+    color: #b91c1c;
+}
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+@media(max-width: 550px) {
+    .input-area {
+        flex-direction: column;
+    }
+
+    .input-area button {
+        width: 100%;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Student To-Do List</h1>
+<div class="container">
 
-    <form action="/" method="POST">
-        <input type="text" name="task"
-               placeholder="Enter your task" required>
-        <button type="submit">Add Task</button>
-    </form>
+    <div class="header">
+        <h1>My Task Manager</h1>
+        <p>Organize your day. Complete your goals.</p>
+    </div>
 
-    <h2>Tasks</h2>
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ tasks|length }}</h2>
+            <p>Total Tasks</p>
+        </div>
 
-    <ul>
-        {% for task in tasks %}
-        <li>
-            {{ task }}
-            <a href="/delete/{{ loop.index0 }}">Delete</a>
-        </li>
-        {% endfor %}
-    </ul>
+        <div class="stat-card">
+            <h2>{{ tasks|length }}</h2>
+            <p>Pending Tasks</p>
+        </div>
+    </div>
+
+    <div class="task-box">
+
+        <h2>Today's Tasks</h2>
+
+        <form action="/" method="POST" class="input-area">
+            <input
+                type="text"
+                name="task"
+                placeholder="What do you need to do today?"
+                required
+            >
+            <button type="submit">+ Add Task</button>
+        </form>
+
+        <ul class="task-list">
+
+            {% for task in tasks %}
+            <li>
+                <span class="task-name">📌 {{ task }}</span>
+
+                <a class="delete"
+                   href="/delete/{{ loop.index0 }}"
+                   onclick="return confirm('Delete this task?')">
+                   Delete
+                </a>
+            </li>
+
+            {% else %}
+            <li class="empty">
+                No tasks yet. Add your first task!
+            </li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
 
 </body>
 </html>
+
